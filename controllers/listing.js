@@ -24,29 +24,46 @@ module.exports.showListing = async (req, res) => {
 
 // Create Route
 module.exports.createListing = async (req, res, next) => {
-    let url=req.file.path
-    let filename=req.file.filename
-    const { location } = req.body.listing;
-    // Free Geocoding using OpenStreetMap
-const response = await axios.get(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(location)}`, {
-    headers: {
-        'User-Agent': 'Wanderlust_App_Student_Project/1.0 (codebid.team115@gmail.com)'
-    }
-});    const lat = response.data[0].lat;
-    const lon = response.data[0].lon
-    const newListing = new Listing(req.body.listing);
-    newListing.owner = req.user._id; // Important: assign the logged-in user
-    newListing.image={filename,url}
-    // Store in GeoJSON format
-    newListing.geometry = {
-        type: "Point",
-        coordinates: [lon, lat] // Longitude first!
-    };
-       await newListing.save();
-    req.flash("success", "New Listing created");
-    res.redirect("/listings");
-};
+    try {
+        let url = req.file.path;
+        let filename = req.file.filename;
+        const { location } = req.body.listing;
 
+        const response = await axios.get(
+            `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(location)}`,
+            {
+                headers: {
+                    'User-Agent': 'Wanderlust_App_Student_Project/1.0'
+                }
+            }
+        );
+
+        if (!response.data || response.data.length === 0) {
+            req.flash("error", "Invalid location");
+            return res.redirect("/listings/new");
+        }
+
+        const lat = response.data[0].lat;
+        const lon = response.data[0].lon;
+
+        const newListing = new Listing(req.body.listing);
+        newListing.owner = req.user._id;
+        newListing.image = { filename, url };
+
+        newListing.geometry = {
+            type: "Point",
+            coordinates: [lon, lat]
+        };
+
+        await newListing.save();
+
+        req.flash("success", "New Listing created");
+        res.redirect("/listings");
+
+    } catch (err) {
+        next(err); 
+    }
+};
 // Render Edit Form
 module.exports.renderEditForm = async (req, res) => {
     let { id } = req.params;
