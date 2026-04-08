@@ -30,7 +30,7 @@ module.exports.createListing = async (req, res, next) => {
     // Free Geocoding using OpenStreetMap
 const response = await axios.get(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(location)}`, {
     headers: {
-        'User-Agent': 'Wanderlust_App_Student_Project/1.0 (aishwarib1@gmail.com)'
+        'User-Agent': 'Wanderlust_App_Student_Project/1.0 (codebid.team115@gmail.com)'
     }
 });    const lat = response.data[0].lat;
     const lon = response.data[0].lon

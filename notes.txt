@@ -79,5 +79,10 @@ dotenv to load all env variables in the files
 
  to use mapbox to display maps on ur website
 
-github steps:
+echo "# Wanderlust" >> README.md
 git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/Aishwari006/Wanderlust.git
+git push -u origin main
