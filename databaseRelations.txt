@@ -1,0 +1,23 @@
+one to one
+
+one to many: users and posts
+one user can create multiple posts. But each post has a unique user
+customers and orders
+
+many to many: students and subjects
+
+one to many is divided into 2 parts oone to few and one to many
+one to few : eg- zomato where a person(user) stores diff address, its not in crores, its few
+store the child(address) document inside the parent(user)
+do not use individual models if that data wont be of any use afterwards like in this zomato example , the addresses of individual users wont be of any use in the future
+{
+_id: ObjectId("651d1b116976164a9cbf5520"),
+username: 'sherlockholmes',
+addresses: [
+{ location: '221B Baker Street', city: 'London' },
+{ location: 'P36 DownTown', city: 'London' }
+]
+__v: 1
+}
+
+populate means no longer only id of the foreign key will be visible , the entire row i.e. complete info of that order is visible

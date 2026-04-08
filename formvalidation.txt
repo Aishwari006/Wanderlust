@@ -1,0 +1,3 @@
+make sure that the info going from frontend to backend i.e. from client side is correct data
+so client side validations and server side validations must be done
+in server side validations db schema should be correct and error handlings must be done

@@ -1,0 +1,46 @@
+<% layout("/layouts/boilerplate") %>
+<h1 class="mb-4 fw-bold">All Listings</h1>
+
+<a href="/listings/new" class="btn btn-danger mb-4">
+  + Create New Listing
+</a>
+
+<div class="listings-container">
+<% for(let listing of allListings){ %>
+  <div class="listing-card">
+    <div class="image-container">
+      <% if(listing.image.url && listing.image.url.startsWith('http')) { %>
+        <img src="<%= listing.image.url %>" alt="<%= listing.title %>">
+      <% } else { %>
+        <img src="/uploads/<%= listing.image.url %>" alt="<%= listing.title %>">
+      <% } %>
+      <div class="wishlist-icon">❤</div>
+    </div>
+
+    <div class="listing-info">
+      <div class="info-row">
+        <span class="location fw-semibold">
+          <%= listing.location %>, <%= listing.country %>
+        </span>
+      </div>
+
+      <p class="description-text"><%= listing.description %></p>
+
+      <p class="price-text">
+        <b>$<%= listing.price.toLocaleString("en-US") %></b> night
+      </p>
+
+      <div class="d-flex gap-2 mt-2 flex-wrap">
+        <a href="/listings/<%= listing.id %>" class="btn btn-outline-dark btn-sm">View</a>
+        <% if(currUser && currUser._id.equals(listing.owner)){ %>
+        <a href="/listings/<%= listing.id %>/edit" class="btn btn-outline-primary btn-sm">Edit</a>
+
+        <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
+          <button class="btn btn-outline-danger btn-sm">Delete</button>
+        </form>
+    <%  } %>
+      </div>
+    </div>
+  </div>
+<% } %>
+</div>

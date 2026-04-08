@@ -1,0 +1,159 @@
+<% layout("/layouts/boilerplate") %>
+
+    <div class="container">
+        <header class="listing-header">
+            <h1>
+                <%= listing.title %>
+            </h1>
+            <div class="header-sub">
+                <span>
+                    <%= listing.location %>, <%= listing.country %>
+                </span>
+                <div class="header-actions">
+                    <span>Share</span>
+                    <span>Save</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="hero-image-container">
+            <img src="<%= listing.image.url %>" alt="<%= listing.title %>" class="img-fluid">
+        </div>
+    </div>
+
+    <div class="listing-content">
+        <div class="details-main">
+            <p class="full-description">
+                <%= listing.description %>
+            </p>
+            <p>Owned by: <i>
+                    <%=listing.owner.username%>
+                </i></p>
+        </div>
+
+        <div class="booking-sidebar">
+            <div class="sticky-card">
+                <h3>$<%= listing.price.toLocaleString("en-US") %> <span class="night-label">night</span></h3>
+                <button class="btn btn-outline-primary">Reserve</button>
+                <p class="fee-notice">You won't be charged yet</p>
+            </div>
+        </div>
+    </div>
+    <h4 class="mb-3">Reviews</h4>
+
+    <div class="reviews-container">
+        <% listing.reviews.forEach(review=> { %>
+            <div class="review-card">
+
+                <!-- Stars -->
+                <div class="review-stars">
+                    <% for (let i=0; i < review.rating; i++) { %>
+                        <span>★</span>
+                        <% } %>
+                            <% for (let i=review.rating; i < 5; i++) { %>
+                                <span class="empty">★</span>
+                                <% } %>
+                </div>
+
+                <!-- Comment -->
+                <p class="review-text">
+                    <%= review.comment %>
+                </p>
+
+                <!-- Date -->
+                <span class="review-date">
+                    <%= review.createdAt.toDateString() %>
+                </span>
+                <!-- DELETE FORM -->
+                <% if (currUser && review.author.equals(currUser._id)) { %>
+                    <form action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" method="POST">
+                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                    <% } %>
+            </div>
+            <% }) %>
+    </div>
+
+    <div class="col-8 offset-2 mb-3">
+        <h4>Leave a Review</h4>
+        <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate class="needs-validation">
+
+            <div class="mb-3 mt-3">
+                <label class="form-label">Rating</label>
+
+                <div class="star-rating">
+                    <input type="radio" name="review[rating]" id="star5" value="5" required>
+                    <label for="star5">★</label>
+
+                    <input type="radio" name="review[rating]" id="star4" value="4">
+                    <label for="star4">★</label>
+
+                    <input type="radio" name="review[rating]" id="star3" value="3">
+                    <label for="star3">★</label>
+
+                    <input type="radio" name="review[rating]" id="star2" value="2">
+                    <label for="star2">★</label>
+
+                    <input type="radio" name="review[rating]" id="star1" value="1">
+                    <label for="star1">★</label>
+
+                </div>
+                <div class="invalid-feedback">
+                    Please select a rating.
+                </div>
+            </div>
+
+            <div class="mb-3 mt-3">
+                <label for="comment" class="form-label">Comments</label>
+                <textarea name="review[comment]" id="comment" cols="30" rows="5" class="form-control"
+                    required></textarea>
+                <div class="invalid-feedback">
+                    Please add some text for the review.
+                </div>
+            </div>
+
+            <button class="btn btn-outline-dark">Submit</button>
+        </form>
+<div 
+  id="map" 
+  style="height: 400px;" 
+  data-coordinates="<%= JSON.stringify(listing.geometry && listing.geometry.coordinates ? listing.geometry.coordinates : []) %>"
+></div>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const mapDiv = document.getElementById('map');
+    
+    // 1. Grab the stringified array from the div's data attribute
+    const coordsStr = mapDiv.getAttribute('data-coordinates');
+    
+    // 2. Turn it back into a real JavaScript array
+    const coordinates = JSON.parse(coordsStr);
+
+    // 3. Only load the map if we have exactly 2 coordinates [lng, lat]
+    if (coordinates && coordinates.length === 2) {
+        
+        // Leaflet expects [lat, lng] — GeoJSON gives [lng, lat]
+        const lat = coordinates[1];
+        const lng = coordinates[0];
+
+        const map = L.map('map').setView([lat, lng], 13);
+
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+
+        L.marker([lat, lng])
+            .addTo(map)
+            .bindPopup("<b>Exact Location Provided</b>")
+            .openPopup();
+            
+    } else {
+        // Hide the map or show a message if there is no location data
+        mapDiv.style.display = "none"; 
+        console.log("No valid map coordinates found for this listing.");
+    }
+  });
+</script>
+    </div>
+    </div>

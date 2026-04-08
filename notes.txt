@@ -1,0 +1,83 @@
+models: first lets start with a basic model , later we'll have multiple collections
+Model : Listing
+npm i joi
+
+title
+description
+image (URL)
+price - number
+location
+country
+
+joi is used to validate our schema
+
+express routers are a way to organize your express applications so that your main app.js file doesnt become bloated
+it is a good way to segregate the related paths
+
+cookies:
+HTTP cookies are small blocks of data created by the web server when a user is browsing a website and placed on the users computer or other device by the users web browser
+
+signed cookies are a way to check whether our cookie is tampered . Our browser shouldn't be able to tamper with the cookies sent from the server
+
+what is a state?
+stateful protocol:
+requires server to save the status and session information . Eg in a banking app ,the status can have payment info,denied,done...
+eg: ftp 
+
+stateless protocol:
+doesnt requires server to save the status and session information
+eg: http
+
+express sessions tries to makes our sessions stateful
+it assigns a user id and saves the info like items added in cart if user isnt logged in
+if a user is browsing then added some items in cart and switched page then the items already added in cart shouldnt be deleted, so hence we save it
+we use temporary storage to store this data and send the client browser a cookie like user id
+
+connect-flash
+flash is a special area of the session used to store messages. Messages are written to the flash and cleared after being diaplyed to the user
+to use flash we have to use sessions
+
+in good websites both authentication and authorization are implemented
+we never store passwords directly , its always stored in hashed form
+during login when password is entered by user again , it passes through same hashing fucntion and is checked with the one stored in db
+
+hashing:
+For every input, there is a fixed output
+
+They are one-way functions, we can't get input from output
+
+For a different input, there is a different output but of same length
+
+Small changes in input should bring large changes in output
+some well known hashing functions are SHA256, MD5,CRC
+
+Salting:
+Password salting is a technique to protect passwords stored in databases by adding a
+string of 32 or more characters and then hashing them.
+
+We should choose a slow hashing technique since attackers can perform brute force attacks, Attackers make a reverse lookup table
+every company adds a salt in their password
+
+in nodejs passport helps in passport. Passport(express compatible) is authentictaion middleware for nodejs
+
+do npm i passport
+npm i passport-local (or whatever you are using)
+npm i passport-local-mongoose (if i am using mongoDB as my DB ) 
+
+passport.session():
+A web application needs the ability to identify users as they browse from page to page. This series of requests
+and responses, each associated with the same user, is known as a session.
+
+to change the encoding type of forms so that it sends all kinds of data to backend like pdf,images we use enctype="multipart/form-data"
+multer library of npm is used to read these diff images format
+
+images to store in cloudinary
+all secret keys in .env file
+dotenv to load all env variables in the files
+
+ npm i cloudinary and npm i multer-storage-cloudinary
+
+ to use mapbox to display maps on ur website
+
+github steps:
+git init
