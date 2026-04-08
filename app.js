@@ -85,7 +85,7 @@ app.use((req, res, next) => {
     next()
 })
 app.get("/", (req, res) => {
-    res.send("Hi, this is root")
+    res.redirect("/listings")
 })
 
 app.use("/listings", listingRouter)
@@ -115,6 +115,8 @@ app.use((err, req, res, next) => {
     let { status = 500, message = "Error occured" } = err
     res.status(status).render("error.ejs", { err })
 })
-app.listen(8080, () => {
-    console.log("App listening on port 8080")
+const port = process.env.PORT || 8080;
+
+app.listen(port, () => {
+    console.log(`App listening on port ${port}`);
 })
